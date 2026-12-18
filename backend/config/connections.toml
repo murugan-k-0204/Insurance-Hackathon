@@ -1,0 +1,113 @@
+# ---------------------------------------------------------------------------
+# BaNCS Distribution Channel Adapter — Workbench : connection settings
+# ---------------------------------------------------------------------------
+# Secrets are never stored here. Each block names the environment variable
+# that holds its key (api_key_env). Put those in backend/.env or the shell.
+# Any value can be overridden with an env var: CLAUSECRAFT__<SECTION>__<KEY>
+#   e.g.  CLAUSECRAFT__LLM__OPEN_SOURCE__BASE_URL=http://127.0.0.1:11434/v1
+# ---------------------------------------------------------------------------
+
+[app]
+name = "BaNCS Distribution Channel Adapter - Workbench"
+tagline = "Launch your product through channels"
+
+# ----------------------------- LLM routing ---------------------------------
+
+[llm.gemini_4_carbon]
+display_name = "Gemini 4 Carbon"
+role = "Specs extraction, mapping review, test design"
+provider = "vertex"                       # Google Vertex AI (ADC credentials)
+deployment_model = "gemini-3-flash-preview" # serving deployment behind the Carbon label
+project_env = "GCP_PROJECT_ID"
+location = "global"
+timeout_seconds = 25
+enabled = true
+
+[llm.claude_opus_5_5]
+display_name = "Claude Opus 5.5"
+role = "Critical: adapter code generation, deployment gate"
+provider = "anthropic"
+base_url = "https://api.anthropic.com/v1"
+model = "claude-opus-5-5"
+api_key_env = "ANTHROPIC_API_KEY"
+timeout_seconds = 30
+fallback = "gemini_4_carbon"             # used when the key is absent or the call fails
+enabled = true
+
+[llm.open_source]
+display_name = "Open-source LLM"
+role = "Low-confidence field disambiguation in the Mapper"
+provider = "openai_compatible"           # any OpenAI-compatible endpoint
+# Examples:
+#   Hugging Face router : https://router.huggingface.co/v1
+#   Ollama (local)      : http://127.0.0.1:11434/v1
+#   vLLM / TGI          : http://<host>:8000/v1
+base_url = "https://router.huggingface.co/v1"
+model = "meta-llama/Llama-3.3-70B-Instruct"
+api_key_env = "OPEN_LLM_API_KEY"
+timeout_seconds = 12
+fallback = "embedding_only"              # mapper keeps graph-embedding result
+enabled = true
+
+# ----------------------------- Embeddings ----------------------------------
+
+[embedding]
+method = "NetMF graph embedding + char-trigram TF-IDF"
+dimensions = 32
+window = 3
+weight_graph = 0.5
+weight_text = 0.3
+weight_type = 0.2
+accept_threshold = 0.45
+llm_review_below = 0.62
+
+# ----------------------------- Policy Admin System -------------------------
+
+[pas]
+# Leave empty to use the built-in PAS simulator (TCS BaNCS-compatible responses).
+quote_url = ""
+new_business_url = ""
+api_key_env = "PAS_API_KEY"
+timeout_seconds = 6
+
+# ----------------------------- Distribution channels -----------------------
+
+[channels]
+# Consent-gated partner developer portals. The local sandbox mirrors each
+# partner's published contract; replace with the partner URL in production.
+sandbox_base_url = "http://127.0.0.1:8000/partner-sandbox"
+
+[channels.policybazaar]
+name = "PolicyBazaar"
+kind = "Aggregator"
+spec_url = "http://127.0.0.1:8000/partner-sandbox/policybazaar/openapi.json"
+consent_url = "http://127.0.0.1:8000/partner-sandbox/policybazaar/consent"
+
+[channels.bancassurance]
+name = "Bancassurance"
+kind = "Bank partner"
+spec_url = "http://127.0.0.1:8000/partner-sandbox/bancassurance/openapi.json"
+consent_url = "http://127.0.0.1:8000/partner-sandbox/bancassurance/consent"
+
+[channels.d2c]
+name = "D2C"
+kind = "Direct digital"
+spec_url = "http://127.0.0.1:8000/partner-sandbox/d2c/openapi.json"
+consent_url = "http://127.0.0.1:8000/partner-sandbox/d2c/consent"
+
+[channels.acko]
+name = "Acko"
+kind = "Digital partner"
+spec_url = "http://127.0.0.1:8000/partner-sandbox/acko/openapi.json"
+consent_url = "http://127.0.0.1:8000/partner-sandbox/acko/consent"
+
+# ----------------------------- Deployment ----------------------------------
+
+[launcher]
+host = "127.0.0.1"
+port = 8100
+deploy_threshold = 70                    # minimum integration confidence to deploy
+
+[database]
+url_env = "DATABASE_URL"
+default_url = "postgresql+asyncpg://postgres@127.0.0.1:5432/bancs_velocity"

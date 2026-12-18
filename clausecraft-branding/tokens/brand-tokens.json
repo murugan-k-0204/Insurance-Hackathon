@@ -1,0 +1,52 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "brand": {
+    "name": "ClauseCraft",
+    "category": "Agentic Insurance Product Configurator",
+    "tagline": "Precision policy architecture, powered by AI agents.",
+    "version": "1.0.0"
+  },
+  "color": {
+    "brand": {
+      "obsidianInk": { "$value": "#0C1421", "$type": "color", "$description": "Primary dark wordmark, headlines, and dark-mode canvas." },
+      "slateSurface": { "$value": "#162235", "$type": "color", "$description": "Elevated dark-mode cards and glass plates." },
+      "clauseCobalt": { "$value": "#2952FF", "$type": "color", "$description": "Primary brand accent for CTAs, active configuration focus, and cobalt emblem ribbon." },
+      "craftEmerald": { "$value": "#00B884", "$type": "color", "$description": "Agentic AI accent for autonomous verification, compliance pass, and center spark." }
+    },
+    "neutral": {
+      "pureWhite": { "$value": "#FFFFFF", "$type": "color" },
+      "alabaster": { "$value": "#F7F8FA", "$type": "color", "$description": "Light-mode primary canvas evoking policy vellum." },
+      "hairline": { "$value": "#DDE3EC", "$type": "color", "$description": "Blueprint grid lines and structural card dividers." },
+      "actuarialSlate": { "$value": "#526075", "$type": "color", "$description": "Secondary body copy, metadata, and subtitles." },
+      "darkMuted": { "$value": "#94A3B8", "$type": "color", "$description": "Secondary copy on dark obsidian backgrounds." }
+    },
+    "semantic": {
+      "verified": { "$value": "#00B884", "$type": "color", "$description": "Regulatory / actuarial check passed." },
+      "review": { "$value": "#D97706", "$type": "color", "$description": "Exclusion, endorsement, or underwriting review required." },
+      "conflict": { "$value": "#DC2626", "$type": "color", "$description": "Clause conflict or filing compliance violation." }
+    }
+  },
+  "typography": {
+    "display": {
+      "fontFamily": "Plus Jakarta Sans, Inter, sans-serif",
+      "weights": [600, 700, 800],
+      "letterSpacing": "-0.03em"
+    },
+    "body": {
+      "fontFamily": "Inter, -apple-system, BlinkMacSystemFont, sans-serif",
+      "weights": [400, 500, 600],
+      "letterSpacing": "0em"
+    },
+    "mono": {
+      "fontFamily": "JetBrains Mono, ui-monospace, monospace",
+      "weights": [400, 500],
+      "usage": "Clause IDs (e.g. END-CYB-04), ISO form codes, rating formulas, and JSON product specs."
+    }
+  },
+  "radius": {
+    "sm": "6px",
+    "md": "10px",
+    "lg": "16px",
+    "appIcon": "22.5%"
+  }
+}

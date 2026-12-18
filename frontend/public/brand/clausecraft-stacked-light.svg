@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 144" width="240" height="144" fill="none" role="img" aria-label="ClauseCraft stacked logo">
+  <title>ClauseCraft Stacked Logo</title>
+  <defs>
+    <linearGradient id="ccs-cobalt" x1="18" y1="16" x2="46" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B66FF"/>
+      <stop offset="100%" stop-color="#1E40EB"/>
+    </linearGradient>
+    <linearGradient id="ccs-emerald" x1="25" y1="25" x2="39" y2="39" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00D99E"/>
+      <stop offset="100%" stop-color="#00A676"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(88, 10)">
+    <path d="M 54.5 27.5 L 54.5 19 L 32 6 L 9.5 19 L 9.5 45 L 32 58 L 54.5 45 L 54.5 36.5 L 48.7 36.5 L 48.7 41.65 L 32 51.3 L 15.3 41.65 L 15.3 22.35 L 32 12.7 L 48.7 22.35 L 48.7 27.5 Z" fill="#0C1421"/>
+    <path d="M 45.5 27.5 L 45.5 24.2 L 32 16.4 L 18.5 24.2 L 18.5 39.8 L 32 47.6 L 45.5 39.8 L 45.5 36.5 L 40.3 36.5 L 40.3 36.8 L 32 41.6 L 23.7 36.8 L 23.7 27.2 L 32 22.4 L 40.3 27.2 L 40.3 27.5 Z" fill="url(#ccs-cobalt)"/>
+    <path d="M 32 24.5 Q 33.4 30.6 39.5 32 Q 33.4 33.4 32 39.5 Q 30.6 33.4 24.5 32 Q 30.6 30.6 32 24.5 Z" fill="url(#ccs-emerald)"/>
+  </g>
+  <text x="120" y="106" text-anchor="middle" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="30" font-weight="700" letter-spacing="-0.03em" fill="#0C1421">
+    Clause<tspan fill="#2952FF">Craft</tspan>
+  </text>
+  <text x="120" y="126" text-anchor="middle" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9" font-weight="600" letter-spacing="0.18em" fill="#526075">
+    AGENTIC PRODUCT CONFIGURATOR
+  </text>
+</svg>

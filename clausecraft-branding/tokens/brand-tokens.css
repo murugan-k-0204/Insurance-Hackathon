@@ -1,0 +1,104 @@
+/* ==========================================================================
+   ClauseCraft Brand Design Tokens
+   Agentic Insurance Product Configurator
+   Version: 1.0.0
+   ========================================================================== */
+
+:root {
+  /* Brand Core Palette */
+  --cc-obsidian-950: #070C14;
+  --cc-obsidian-900: #0C1421; /* Primary Dark Ink / Dark Canvas */
+  --cc-obsidian-800: #162235; /* Elevated Dark Surface */
+  --cc-obsidian-700: #22334D; /* Dark Border / Hover Surface */
+
+  --cc-cobalt-700: #1B3AD4;
+  --cc-cobalt-600: #2952FF;   /* Primary Brand Accent — Clause Cobalt */
+  --cc-cobalt-500: #4B6FFF;
+  --cc-cobalt-400: #7592FF;
+  --cc-cobalt-100: #E8EEFF;
+  --cc-cobalt-50:  #F3F6FF;
+
+  --cc-emerald-700: #008A63;
+  --cc-emerald-600: #00B884;  /* Agentic Accent — Craft Emerald */
+  --cc-emerald-400: #2EE5AE;
+  --cc-emerald-100: #DDF9F0;
+  --cc-emerald-50:  #EFFDF8;
+
+  /* Neutrals (Editorial Policy Parchment / Slate) */
+  --cc-white:      #FFFFFF;
+  --cc-alabaster:  #F7F8FA;   /* Primary Light Canvas */
+  --cc-slate-100:  #EEF1F6;
+  --cc-slate-200:  #DDE3EC;   /* Structural Hairline Border */
+  --cc-slate-300:  #C2CCDB;
+  --cc-slate-500:  #526075;   /* Secondary Copy — Actuarial Slate */
+  --cc-slate-600:  #3D4A5E;
+
+  /* Semantic Status (Underwriting & Compliance) */
+  --cc-status-verified:  #00B884;
+  --cc-status-review:    #D97706; /* Exclusion / Endorsement Review */
+  --cc-status-warning-bg:#FEF3C7;
+  --cc-status-conflict:  #DC2626; /* Compliance / Coverage Conflict */
+  --cc-status-error-bg:  #FEE2E2;
+  --cc-status-info:      #2952FF;
+
+  /* Semantic Theme Mapping — Light Mode (Default) */
+  --cc-bg-canvas:        var(--cc-alabaster);
+  --cc-bg-surface:       var(--cc-white);
+  --cc-bg-subtle:        var(--cc-slate-100);
+  --cc-text-primary:     var(--cc-obsidian-900);
+  --cc-text-secondary:   var(--cc-slate-500);
+  --cc-text-inverse:     var(--cc-white);
+  --cc-border-subtle:    var(--cc-slate-200);
+  --cc-border-strong:    var(--cc-slate-300);
+  --cc-accent-primary:   var(--cc-cobalt-600);
+  --cc-accent-agent:     var(--cc-emerald-600);
+
+  /* Typography */
+  --cc-font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --cc-font-sans:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --cc-font-mono:    'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --cc-text-xs:   0.75rem;   /* 12px */
+  --cc-text-sm:   0.875rem;  /* 14px */
+  --cc-text-base: 1rem;      /* 16px */
+  --cc-text-lg:   1.125rem;  /* 18px */
+  --cc-text-xl:   1.25rem;   /* 20px */
+  --cc-text-2xl:  1.5rem;    /* 24px */
+  --cc-text-3xl:  2rem;      /* 32px */
+  --cc-text-4xl:  2.75rem;   /* 44px */
+
+  --cc-tracking-tight:  -0.03em;
+  --cc-tracking-normal:  0em;
+  --cc-tracking-caps:    0.14em;
+
+  /* Spacing & Radius */
+  --cc-radius-sm:   6px;
+  --cc-radius-md:   10px;
+  --cc-radius-lg:   16px;
+  --cc-radius-xl:   22px;
+  --cc-radius-pill: 9999px;
+
+  /* Elevation & Glow */
+  --cc-shadow-sm:    0 1px 2px rgba(12, 20, 33, 0.05);
+  --cc-shadow-md:    0 8px 24px rgba(12, 20, 33, 0.08);
+  --cc-shadow-lg:    0 20px 48px rgba(12, 20, 33, 0.14);
+  --cc-glow-cobalt:  0 0 28px rgba(41, 82, 255, 0.28);
+  --cc-glow-emerald: 0 0 24px rgba(0, 184, 132, 0.28);
+
+  /* Brand Gradients */
+  --cc-gradient-brand: linear-gradient(135deg, #2952FF 0%, #00B884 100%);
+  --cc-gradient-dark:  linear-gradient(145deg, #132036 0%, #0C1421 55%, #070C14 100%);
+}
+
+[data-theme="dark"] {
+  --cc-bg-canvas:        var(--cc-obsidian-900);
+  --cc-bg-surface:       var(--cc-obsidian-800);
+  --cc-bg-subtle:        #111C2D;
+  --cc-text-primary:     var(--cc-white);
+  --cc-text-secondary:   #94A3B8;
+  --cc-text-inverse:     var(--cc-obsidian-900);
+  --cc-border-subtle:    var(--cc-obsidian-700);
+  --cc-border-strong:    #33486B;
+  --cc-accent-primary:   var(--cc-cobalt-500);
+  --cc-accent-agent:     var(--cc-emerald-400);
+}

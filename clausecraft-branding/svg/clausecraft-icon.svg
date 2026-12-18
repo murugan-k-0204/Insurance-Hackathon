@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="ClauseCraft icon">
+  <title>ClauseCraft Icon</title>
+  <defs>
+    <linearGradient id="cc-cobalt" x1="18" y1="16" x2="46" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B66FF"/>
+      <stop offset="100%" stop-color="#1E40EB"/>
+    </linearGradient>
+    <linearGradient id="cc-emerald" x1="25" y1="25" x2="39" y2="39" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00D99E"/>
+      <stop offset="100%" stop-color="#00A676"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer Clause Hexagonal C -->
+  <path d="M 54.5 27.5 L 54.5 19 L 32 6 L 9.5 19 L 9.5 45 L 32 58 L 54.5 45 L 54.5 36.5 L 48.7 36.5 L 48.7 41.65 L 32 51.3 L 15.3 41.65 L 15.3 22.35 L 32 12.7 L 48.7 22.35 L 48.7 27.5 Z" fill="#0C1421"/>
+  <!-- Inner Craft Hexagonal C -->
+  <path d="M 45.5 27.5 L 45.5 24.2 L 32 16.4 L 18.5 24.2 L 18.5 39.8 L 32 47.6 L 45.5 39.8 L 45.5 36.5 L 40.3 36.5 L 40.3 36.8 L 32 41.6 L 23.7 36.8 L 23.7 27.2 L 32 22.4 L 40.3 27.2 L 40.3 27.5 Z" fill="url(#cc-cobalt)"/>
+  <!-- Central Agentic Emerald 4-Point Spark -->
+  <path d="M 32 24.5 Q 33.4 30.6 39.5 32 Q 33.4 33.4 32 39.5 Q 30.6 33.4 24.5 32 Q 30.6 30.6 32 24.5 Z" fill="url(#cc-emerald)"/>
+</svg>

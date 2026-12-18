@@ -1,0 +1,13 @@
+# Generated artefacts
+channel_runtime/
+backend/.venv/
+backend/.pgcluster/
+backend/.pglogs/
+**/__pycache__/
+frontend/node_modules/
+frontend/.next/
+.env
+
+.pytest_cache/
+.env
+*.env.local

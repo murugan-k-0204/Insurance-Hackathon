@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClauseCraft — Brand Kit & Design System</title>
+  <link rel="icon" type="image/svg+xml" href="./svg/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens/brand-tokens.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--cc-font-sans);
+      background: var(--cc-bg-canvas);
+      color: var(--cc-text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .blueprint-bg {
+      background-image:
+        linear-gradient(to right, rgba(41, 82, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(41, 82, 255, 0.045) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Top Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--cc-bg-canvas) 86%, transparent);
+      border-bottom: 1px solid var(--cc-border-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--cc-font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: var(--cc-tracking-tight);
+    }
+
+    .nav-brand img { height: 34px; width: 34px; }
+    .nav-brand .accent { color: var(--cc-accent-primary); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--cc-radius-pill);
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: color-mix(in srgb, var(--cc-accent-agent) 12%, transparent);
+      color: var(--cc-accent-agent);
+      border: 1px solid color-mix(in srgb, var(--cc-accent-agent) 28%, transparent);
+    }
+
+    .theme-toggle {
+      cursor: pointer;
+      padding: 8px 14px;
+      border-radius: var(--cc-radius-md);
+      border: 1px solid var(--cc-border-subtle);
+      background: var(--cc-bg-surface);
+      color: var(--cc-text-primary);
+      font-family: var(--cc-font-sans);
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .theme-toggle:hover { border-color: var(--cc-accent-primary); }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      border-bottom: 1px solid var(--cc-border-subtle);
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--cc-tracking-caps);
+      color: var(--cc-accent-primary);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: var(--cc-font-display);
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: var(--cc-tracking-tight);
+      line-height: 1.12;
+      max-width: 760px;
+      margin-bottom: 18px;
+    }
+
+    .lead {
+      font-size: 1.08rem;
+      color: var(--cc-text-secondary);
+      max-width: 680px;
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--cc-border-subtle);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    h2 {
+      font-family: var(--cc-font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: var(--cc-tracking-tight);
+    }
+
+    .section-desc {
+      color: var(--cc-text-secondary);
+      font-size: 0.94rem;
+      margin-top: 6px;
+    }
+
+    /* Asset Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--cc-bg-surface);
+      border: 1px solid var(--cc-border-subtle);
+      border-radius: var(--cc-radius-lg);
+      overflow: hidden;
+      box-shadow: var(--cc-shadow-sm);
+    }
+
+    .card-preview {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 180px;
+      padding: 32px;
+      position: relative;
+    }
+
+    .card-preview.light-stage { background: #F7F8FA; }
+    .card-preview.white-stage { background: #FFFFFF; }
+    .card-preview.dark-stage { background: #0C1421; }
+
+    .card-preview img.raster {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 0;
+    }
+
+    .card-preview.flush { padding: 0; min-height: auto; }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-top: 1px solid var(--cc-border-subtle);
+      font-size: 0.85rem;
+    }
+
+    .card-title { font-weight: 600; }
+    .card-meta {
+      font-family: var(--cc-font-mono);
+      font-size: 0.75rem;
+      color: var(--cc-text-secondary);
+    }
+
+    /* Color Swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 16px;
+    }
+
+    .swatch {
+      cursor: pointer;
+      background: var(--cc-bg-surface);
+      border: 1px solid var(--cc-border-subtle);
+      border-radius: var(--cc-radius-md);
+      overflow: hidden;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .swatch:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--cc-shadow-md);
+    }
+
+    .swatch-color {
+      height: 92px;
+      position: relative;
+    }
+
+    .swatch-copy-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: var(--cc-radius-pill);
+      background: rgba(12, 20, 33, 0.72);
+      color: #FFFFFF;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .swatch:hover .swatch-copy-hint { opacity: 1; }
+
+    .swatch-info { padding: 12px 14px; }
+    .swatch-name { font-weight: 600; font-size: 0.88rem; }
+    .swatch-hex {
+      font-family: var(--cc-font-mono);
+      font-size: 0.78rem;
+      color: var(--cc-text-secondary);
+      margin-top: 2px;
+    }
+    .swatch-role {
+      font-size: 0.75rem;
+      color: var(--cc-text-secondary);
+      margin-top: 4px;
+    }
+
+    /* Typography Specimen */
+    .type-row {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 24px;
+      padding: 24px 0;
+      border-top: 1px solid var(--cc-border-subtle);
+      align-items: baseline;
+    }
+
+    .type-row:first-child { border-top: none; padding-top: 0; }
+
+    .type-label {
+      font-family: var(--cc-font-mono);
+      font-size: 0.76rem;
+      color: var(--cc-text-secondary);
+    }
+
+    /* Sample UI Preview */
+    .ui-showcase {
+      background: var(--cc-bg-surface);
+      border: 1px solid var(--cc-border-subtle);
+      border-radius: var(--cc-radius-lg);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .clause-card {
+      border: 1px solid var(--cc-border-subtle);
+      border-radius: var(--cc-radius-md);
+      padding: 20px;
+      background: var(--cc-bg-canvas);
+    }
+
+    .clause-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .clause-code {
+      font-family: var(--cc-font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--cc-accent-primary);
+      background: color-mix(in srgb, var(--cc-accent-primary) 10%, transparent);
+      padding: 4px 9px;
+      border-radius: var(--cc-radius-sm);
+    }
+
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--cc-radius-md);
+      font-family: var(--cc-font-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--cc-cobalt-600);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(41, 82, 255, 0.25);
+    }
+
+    .btn-secondary {
+      background: var(--cc-bg-surface);
+      color: var(--cc-text-primary);
+      border: 1px solid var(--cc-border-strong);
+    }
+
+    .btn-agent {
+      background: color-mix(in srgb, var(--cc-emerald-600) 14%, transparent);
+      color: var(--cc-emerald-700);
+      border: 1px solid color-mix(in srgb, var(--cc-emerald-600) 35%, transparent);
+    }
+
+    [data-theme="dark"] .btn-agent { color: var(--cc-emerald-400); }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--cc-obsidian-900);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: var(--cc-radius-md);
+      font-size: 0.84rem;
+      font-weight: 500;
+      box-shadow: var(--cc-shadow-lg);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      padding: 36px 0;
+      color: var(--cc-text-secondary);
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .type-row { grid-template-columns: 1fr; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <div class="nav-brand">
+        <img id="nav-icon" src="./svg/clausecraft-icon.svg" alt="ClauseCraft mark" />
+        <span>Clause<span class="accent">Craft</span> Brand Kit</span>
+      </div>
+      <div class="nav-actions">
+        <span class="pill-badge">&#10022; v1.0 Identity System</span>
+        <button class="theme-toggle" id="theme-toggle" type="button">Switch to Dark Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero blueprint-bg">
+      <div class="container">
+        <div class="eyebrow">Agentic Insurance Product Configurator</div>
+        <h1>Precision policy architecture, powered by AI agents.</h1>
+        <p class="lead">
+          Complete visual identity for <strong>ClauseCraft</strong> — including high-resolution presentation assets,
+          production-ready vector SVGs, W3C design tokens, typography specimens, and live UI primitives.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Brand Presentation Assets</h2>
+            <p class="section-desc">Studio-grade PNG assets unified around the canonical interlocking hexagonal double-C emblem.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-preview flush"><img class="raster" src="./images/clausecraft-logo-light.png" alt="ClauseCraft Light Logo Presentation" /></div>
+            <div class="card-footer">
+              <span class="card-title">Primary Lockup (Light)</span>
+              <span class="card-meta">images/clausecraft-logo-light.png</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-preview flush"><img class="raster" src="./images/clausecraft-logo-dark.png" alt="ClauseCraft Dark Logo Presentation" /></div>
+            <div class="card-footer">
+              <span class="card-title">Primary Lockup (Dark)</span>
+              <span class="card-meta">images/clausecraft-logo-dark.png</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-preview flush"><img class="raster" src="./images/clausecraft-hero-banner.png" alt="ClauseCraft Social and OpenGraph Banner" /></div>
+            <div class="card-footer">
+              <span class="card-title">Social / OpenGraph Hero Banner</span>
+              <span class="card-meta">images/clausecraft-hero-banner.png</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-preview flush" style="background:#E8EDF5;"><img class="raster" style="max-height:310px;width:auto;margin:0 auto;" src="./images/clausecraft-app-icon.png" alt="ClauseCraft App Icon" /></div>
+            <div class="card-footer">
+              <span class="card-title">SaaS App Icon (1:1)</span>
+              <span class="card-meta">images/clausecraft-app-icon.png</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Vector SVG Logo Suite</h2>
+            <p class="section-desc">Mathematically exact, resolution-independent SVGs ready to drop directly into web apps and docs.</p>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:20px;">
+          <div class="card">
+            <div class="card-preview light-stage"><img src="./svg/clausecraft-logo-light.svg" alt="Light horizontal SVG" style="max-width:300px;width:100%;" /></div>
+            <div class="card-footer"><span class="card-title">Horizontal Light SVG</span><span class="card-meta">svg/clausecraft-logo-light.svg</span></div>
+          </div>
+          <div class="card">
+            <div class="card-preview dark-stage"><img src="./svg/clausecraft-logo-dark.svg" alt="Dark horizontal SVG" style="max-width:300px;width:100%;" /></div>
+            <div class="card-footer"><span class="card-title">Horizontal Dark SVG</span><span class="card-meta">svg/clausecraft-logo-dark.svg</span></div>
+          </div>
+        </div>
+        <div class="grid-4">
+          <div class="card">
+            <div class="card-preview white-stage"><img src="./svg/clausecraft-icon.svg" alt="Icon light" width="76" height="76" /></div>
+            <div class="card-footer"><span class="card-title">Icon (Light)</span><span class="card-meta">clausecraft-icon.svg</span></div>
+          </div>
+          <div class="card">
+            <div class="card-preview dark-stage"><img src="./svg/clausecraft-icon-dark.svg" alt="Icon dark" width="76" height="76" /></div>
+            <div class="card-footer"><span class="card-title">Icon (Dark)</span><span class="card-meta">clausecraft-icon-dark.svg</span></div>
+          </div>
+          <div class="card">
+            <div class="card-preview light-stage"><img src="./svg/favicon.svg" alt="Favicon" width="72" height="72" /></div>
+            <div class="card-footer"><span class="card-title">App Favicon</span><span class="card-meta">favicon.svg</span></div>
+          </div>
+          <div class="card">
+            <div class="card-preview white-stage"><img src="./svg/clausecraft-stacked-light.svg" alt="Stacked" style="max-height:112px;" /></div>
+            <div class="card-footer"><span class="card-title">Stacked Lockup</span><span class="card-meta">clausecraft-stacked-light.svg</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Color System</h2>
+            <p class="section-desc">Click any swatch to copy its HEX code to your clipboard.</p>
+          </div>
+        </div>
+        <div class="swatch-grid" id="swatch-grid"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Typography</h2>
+            <p class="section-desc">Geometric display clarity paired with crisp UI sans and monospace policy specs.</p>
+          </div>
+        </div>
+        <div class="card" style="padding: 28px 32px;">
+          <div class="type-row">
+            <div class="type-label">Display / Wordmark<br />Plus Jakarta Sans 700–800<br />Tracking: -0.03em</div>
+            <div style="font-family:var(--cc-font-display);font-size:2rem;font-weight:800;letter-spacing:-0.03em;line-height:1.15;">
+              Craft compliant insurance products in hours, not quarters.
+            </div>
+          </div>
+          <div class="type-row">
+            <div class="type-label">UI &amp; Editorial Body<br />Inter 400–600<br />Line Height: 1.6</div>
+            <div style="font-size:1rem;color:var(--cc-text-secondary);max-width:640px;">
+              Autonomous underwriting and compliance agents reconcile coverages, sub-limits, exclusions,
+              and state filing requirements while keeping actuaries and product managers in full command.
+            </div>
+          </div>
+          <div class="type-row">
+            <div class="type-label">Policy Spec &amp; Formulas<br />JetBrains Mono 400–500</div>
+            <div style="font-family:var(--cc-font-mono);font-size:0.9rem;background:var(--cc-bg-subtle);padding:14px 16px;border-radius:8px;border:1px solid var(--cc-border-subtle);">
+              CL-CYB-104 &middot; Ransomware Extortion Endorsement &middot; limit: $2,500,000 &middot; retention: $25,000 &middot; filing_status: VERIFIED_48_STATES
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="border-bottom:none;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>UI Component Language</h2>
+            <p class="section-desc">How ClauseCraft tokens translate into live product configurator components.</p>
+          </div>
+        </div>
+        <div class="ui-showcase">
+          <div class="clause-card">
+            <div class="clause-header">
+              <span class="clause-code">END-CYB-204</span>
+              <span class="pill-badge">&#10022; Agent Verified</span>
+            </div>
+            <div style="font-family:var(--cc-font-display);font-weight:700;font-size:1.08rem;margin-bottom:6px;">
+              Dependent Business Interruption Rider
+            </div>
+            <p style="font-size:0.88rem;color:var(--cc-text-secondary);">
+              Cross-checked against ISO CG 00 01 base policy and 14 state endorsements. Zero exclusion conflicts detected.
+            </p>
+            <div class="btn-row">
+              <button class="btn btn-primary" type="button">Approve &amp; Bind Spec</button>
+              <button class="btn btn-secondary" type="button">Inspect Diff</button>
+            </div>
+          </div>
+
+          <div class="clause-card">
+            <div class="clause-header">
+              <span class="clause-code" style="color:#D97706;background:rgba(217,119,6,0.12);">ACT-RATE-09</span>
+              <span class="pill-badge" style="color:#D97706;background:rgba(217,119,6,0.1);border-color:rgba(217,119,6,0.3);">Review Flag</span>
+            </div>
+            <div style="font-family:var(--cc-font-display);font-weight:700;font-size:1.08rem;margin-bottom:6px;">
+              Catastrophe Deductible Tiering
+            </div>
+            <p style="font-size:0.88rem;color:var(--cc-text-secondary);">
+              Agent recommends raising coastal Tier-1 windstorm percentage deductible from 2% to 5% to meet loss-ratio target.
+            </p>
+            <div class="btn-row">
+              <button class="btn btn-agent" type="button">&#10022; Apply Agent Suggestion</button>
+              <button class="btn btn-secondary" type="button">Override</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="container">
+    <footer>
+      <span>&copy; ClauseCraft &mdash; Agentic Insurance Product Configurator</span>
+      <span>Design Tokens: <code>tokens/brand-tokens.css</code> &middot; <code>tokens/brand-tokens.json</code></span>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast">Copied to clipboard</div>
+
+  <script>
+    const palette = [
+      { name: 'Obsidian Ink', hex: '#0C1421', role: 'Primary dark text & dark canvas' },
+      { name: 'Slate Surface', hex: '#162235', role: 'Elevated dark cards & glass plates' },
+      { name: 'Clause Cobalt', hex: '#2952FF', role: 'Primary CTAs & brand ribbon' },
+      { name: 'Craft Emerald', hex: '#00B884', role: 'Agentic AI spark & compliance pass' },
+      { name: 'Parchment Alabaster', hex: '#F7F8FA', role: 'Primary light canvas', border: true },
+      { name: 'Pure White', hex: '#FFFFFF', role: 'Light cards & dark-mode wordmark', border: true },
+      { name: 'Actuarial Slate', hex: '#526075', role: 'Secondary body copy & subtitles' },
+      { name: 'Blueprint Hairline', hex: '#DDE3EC', role: 'Grid lines & structural borders', border: true },
+      { name: 'Review Amber', hex: '#D97706', role: 'Exclusion & underwriting review' },
+      { name: 'Conflict Crimson', hex: '#DC2626', role: 'Regulatory or clause conflict' }
+    ];
+
+    const grid = document.getElementById('swatch-grid');
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    palette.forEach((c) => {
+      const el = document.createElement('div');
+      el.className = 'swatch';
+      el.innerHTML = `
+        <div class="swatch-color" style="background:${c.hex};${c.border ? 'border-bottom:1px solid #DDE3EC;' : ''}">
+          <span class="swatch-copy-hint">Copy HEX</span>
+        </div>
+        <div class="swatch-info">
+          <div class="swatch-name">${c.name}</div>
+          <div class="swatch-hex">${c.hex}</div>
+          <div class="swatch-role">${c.role}</div>
+        </div>
+      `;
+      el.addEventListener('click', () => {
+        navigator.clipboard?.writeText(c.hex);
+        showToast(`Copied ${c.name} (${c.hex})`);
+      });
+      grid.appendChild(el);
+    });
+
+    const toggle = document.getElementById('theme-toggle');
+    const navIcon = document.getElementById('nav-icon');
+    toggle.addEventListener('click', () => {
+      const root = document.documentElement;
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      toggle.textContent = isDark ? 'Switch to Dark Mode' : 'Switch to Light Mode';
+      navIcon.src = isDark ? './svg/clausecraft-icon.svg' : './svg/clausecraft-icon-dark.svg';
+    });
+  </script>
+</body>
+</html>
